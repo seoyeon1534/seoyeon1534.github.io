@@ -1,0 +1,16 @@
+# 작업용 파일 (공개하지 않음)
+_작업/
+
+# OS·편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# 지금 페이지에서 안 쓰는 그림 (공개하지 않음, 2026-12-18)
+assets/**/_원본*/
+assets/projects/card-data/
+assets/projects/results/
+assets/projects/outputs/
+assets/projects/flows/
+assets/how/
