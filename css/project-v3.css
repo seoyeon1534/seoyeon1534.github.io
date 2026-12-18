@@ -380,3 +380,8 @@
 .v3-ill-in h3 { color: rgba(49, 65, 47, .71); }
 .v3-ill-sp { font-size: .444em; }
 .v3-ill-dot { font-size: .889em; }
+
+/* 담당자가 빠르게 훑도록: 스크롤 등장 효과 끄고 바로 보이게. 접기·펼치기, 클릭 반응은 유지 (2026-12-18 사카모토 피드백) */
+.v3 [data-up] { opacity: 1 !important; transform: none !important; transition: none !important; }
+.v3-flow img { -webkit-mask-image: none !important; mask-image: none !important; }
+.v3-bar-t i, .fl-lane, .fl-lane b, .fl-lane span, .fl-node, .fl-num, .fl-ln, .fl-ah, .fl-lab, .fl-badge { transition: none !important; }
