@@ -372,3 +372,6 @@
 .v3-points li p { margin: 0; font-size: 14px; line-height: 1.6; color: #5a6657; }
 .v3-pt-note { margin: 14px 0 0; font-size: 13px; color: #8a9487; }
 @media (max-width: 900px) { .v3-points ul { grid-template-columns: minmax(0, 1fr); } .v3-points { padding: 20px; } }
+
+/* 식 줄 없는 정의 그림: 칸 위 여백 (2026-12-18) */
+.v3-def figcaption + .v3-def-row { margin-top: 22px; }

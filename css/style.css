@@ -457,3 +457,6 @@ p, li, h1, h2, h3 { text-wrap: pretty; }
 /* 대표 카드 영상 (2026-12-18) */
 .hp-img video { width: 100%; height: 100%; object-fit: cover; display: block; background: #eef2ec; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
 .hp-card:hover .hp-img video { transform: scale(1.04); }
+
+/* 대표 카드: 영상과 본문 사이 구분선 (2026-12-18) */
+.hp-img { border-bottom: 1px solid #c9d3c5; }
