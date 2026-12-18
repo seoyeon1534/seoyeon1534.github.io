@@ -375,3 +375,8 @@
 
 /* 식 줄 없는 정의 그림: 칸 위 여백 (2026-12-18) */
 .v3-def figcaption + .v3-def-row { margin-top: 22px; }
+
+/* 카드: 중간 문구 투명도 71%, 제목 점·띄어쓰기 작게 (피그마 2026-12-18) */
+.v3-ill-in h3 { color: rgba(49, 65, 47, .71); }
+.v3-ill-sp { font-size: .444em; }
+.v3-ill-dot { font-size: .889em; }
