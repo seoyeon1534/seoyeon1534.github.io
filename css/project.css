@@ -89,6 +89,14 @@
 }
 .pj-facts dt { font-size: 12px; font-weight: 500; color: var(--gray); }
 .pj-facts dd { margin-top: 6px; font-size: 15px; font-weight: 500; line-height: 1.5; }
+/* 기술 스택: 정보칸 맨 아래 한 줄 전체, 도구·기법 칩 (2026-12-21) */
+.pj-facts.has-stack { grid-template-columns: 1.1fr .8fr 2.6fr 2.4fr; }
+.pj-stack { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+.pj-stack dd { display: grid; gap: 10px; margin-top: 10px; }
+.pj-stack-g { display: flex; align-items: baseline; gap: 14px; }
+.pj-stack-g > span { flex: none; width: 32px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.pj-stack-g ul { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; }
+.pj-stack-g li { font-size: 13px; font-weight: 500; line-height: 1; padding: 7px 12px; border-radius: 999px; background: var(--surface); color: var(--text); }
 
 .pj-qa { margin-top: 24px; padding: 8px 32px; border-radius: 16px; background: var(--surface); }
 .pj-qa-row { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 20px 0; }
@@ -132,7 +140,7 @@
 /* ---------- 반응형 ---------- */
 @media (max-width: 1024px) {
   .pj-grid.is-big { grid-template-columns: repeat(2, 1fr); }
-  .pj-facts { grid-template-columns: repeat(2, 1fr); }
+  .pj-facts, .pj-facts.has-stack { grid-template-columns: repeat(2, 1fr); }
   .pj-body { grid-template-columns: 1fr; gap: 0; }
   .pj-toc { display: none; }
 }
@@ -142,7 +150,7 @@
   .pj-list-title, .pj-title { font-size: 28px; }
   .pj-media.is-pair { grid-template-columns: 1fr; }
   .pj-media.is-proto { height: 520px; }
-  .pj-facts { grid-template-columns: 1fr; gap: 16px; }
+  .pj-facts, .pj-facts.has-stack { grid-template-columns: 1fr; gap: 16px; }
   .pj-qa { padding: 4px 20px; }
   .pj-qa-row { grid-template-columns: 1fr; gap: 6px; }
   .pj-nums { grid-template-columns: repeat(2, 1fr); }
