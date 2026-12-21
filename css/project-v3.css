@@ -414,3 +414,4 @@
 .v3-part { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 6px; }
 .v3-part p { margin: 0; }
 .v3-part .v3-steps-line { flex-basis: 100%; }
+.v3-flow.is-fit .fl-hint { display: none; }

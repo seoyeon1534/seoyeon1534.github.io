@@ -98,3 +98,25 @@
   lb.addEventListener('click', e => { if (e.target !== img) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
 })();
+
+/* 프로젝트 흐름도: 칸이 좁아도 옆으로 밀지 않고 한 번에 보이게 줄여서 맞춤 (2026-12-21)
+   흐름도는 1120px 고정 그림이라, 칸 폭에 맞춰 비율로 축소. 너무 작아지는 폰 화면(70% 미만)은 기존처럼 옆으로 밀어 보기 */
+(() => {
+  const MIN = 0.7;
+  const fit = box => {
+    const fl = box.querySelector('.fl'); if (!fl) return;
+    const W = fl.offsetWidth, H = fl.offsetHeight, avail = box.clientWidth;
+    if (!W || !avail) return;
+    const s = Math.min(1, avail / W), on = s >= MIN && s < 1;
+    fl.style.transform = on ? `scale(${s})` : '';
+    fl.style.transformOrigin = on ? 'top left' : '';
+    fl.style.marginLeft = on ? '0' : '';
+    box.style.height = on ? `${Math.ceil(H * s)}px` : '';
+    box.style.overflow = on ? 'hidden' : '';
+    const flow = box.closest('.v3-flow'); if (flow) flow.classList.toggle('is-fit', s >= MIN);
+  };
+  const boxes = [...document.querySelectorAll('.fl-scroll')];
+  if (!boxes.length) return;
+  const ro = new ResizeObserver(es => es.forEach(en => fit(en.target)));
+  boxes.forEach(b => { ro.observe(b); fit(b); });
+})();
