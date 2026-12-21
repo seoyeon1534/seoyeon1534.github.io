@@ -200,5 +200,5 @@
   .pj-doc.is-portrait img, #v-bigcontest-2 .pj-doc img { width: 100%; max-width: 1000px; height: auto; object-fit: initial; }
 }
 /* 상세 제목 위 회색 줄: 메뉴 이름 함께 (2026-12-18) */
-.pj-eb-name { font-weight: 700; color: var(--title, #31412f); }
+.pj-eb-name { font-weight: 700; color: var(--title, #222222); }
 .pj-eb-sep { font-style: normal; color: #c4c4c4; margin: 0 8px; }
