@@ -917,4 +917,16 @@ function sbarAll(){document.querySelectorAll('.view .scroll').forEach(sbarUpd)}
 setInterval(sbarAll,400);addEventListener('resize',sbarAll);
 </script>
 
+<script>
+/* 포트폴리오 상세 페이지 안에 띄웠을 때만: 스크롤은 그대로, 누르면 원본을 새 탭으로 연다 */
+(() => {
+  const q = new URLSearchParams(location.search); if (!q.has('embed') || self === top) return;
+  const stop = e => { e.stopImmediatePropagation(); if (e.type === 'click') { e.preventDefault(); open(location.pathname.split('/').pop(), '_blank', 'noopener'); } };
+  ['pointerdown', 'mousedown', 'click'].forEach(t => addEventListener(t, stop, true));
+  document.documentElement.style.cursor = 'pointer';
+  document.head.insertAdjacentHTML('beforeend', '<style>.scroll{overscroll-behavior:auto!important}</style>');
+  const go = () => { closeSheet(); switchTab('guide'); if (q.get('embed') === 'menu') openDetail(27); };
+  go(); [300, 800, 1500].forEach(t => setTimeout(() => { if (sheetOpen) closeSheet(); }, t));
+})();
+</script>
 </body></html>

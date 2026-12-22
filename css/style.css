@@ -451,5 +451,5 @@ p, li, h1, h2, h3 { text-wrap: pretty; }
 /* 대표 카드: 영상과 본문 사이 구분선 (2026-12-18) */
 .hp-img { border-bottom: 1px solid #d4d4d4; }
 
-/* 홈: 섹션이 떠오르는 효과 끄기, 맨 위(히어로) 효과만 유지 (2026-12-18 사카모토 피드백) */
+/* 홈: 섹션이 떠오르는 효과 끄기, 맨 위(히어로) 효과만 유지 */
 .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
