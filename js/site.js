@@ -9,12 +9,6 @@
   addEventListener('scroll', () => requestAnimationFrame(on), { passive: true }); on();
   bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
 })();
-/* 카드 영상: 화면에 보일 때만 재생, 움직임 줄이기 설정이면 멈춤 */
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
-  document.querySelectorAll('.card video').forEach(v => io.observe(v));
-})();
 /* 요약 화면: 넓은 화면에서는 실제 결과물을 띄워 틀에 맞게 줄이고, 휴대폰에서는 그림만 보여 준다.
    직접 만든 결과물(?embed)은 틀 안에서 스크롤되고, 누르면 결과물 쪽에서 새 탭을 연다 */
 (() => {
