@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광고를 꺼도 남는 MAU는 몇 명일까, 한서연</title>
+<meta name="description" content="Carrying Capacity로 MAU의 도착점을 계산하고, SQL로 Aha Moment 후보를 확인하는 방법을 정리했습니다.">
+<link rel="canonical" href="https://seoyeon1534.github.io/blog-retention.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://seoyeon1534.github.io/blog-retention.html">
+<meta property="og:title" content="광고를 꺼도 남는 MAU는 몇 명일까, 한서연">
+<meta property="og:description" content="Carrying Capacity로 MAU의 도착점을 계산하고, SQL로 Aha Moment 후보를 확인하는 방법을 정리했습니다.">
+<meta property="og:image" content="https://seoyeon1534.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">한서연</a>
+  <nav aria-label="주 메뉴"><a href="index.html#projects">프로젝트</a><a href="index.html#skills">스킬</a><a href="index.html#experience">경험</a><a href="blog.html">블로그</a></nav>
+  <a class="gh" href="https://github.com/seoyeon1534" target="_blank" rel="noopener">GitHub</a>
+</div></header>
+<main id="main">
+<article class="post"><header><h1>광고를 꺼도 남는 MAU는 몇 명일까</h1><p class="by">한서연 · 데이터 분석</p><p class="date">2026년 12월 22일</p></header><h2>들어가며</h2>
+<p>광고를 늘리면 월간 활성 사용자 수(MAU)는 올라갑니다. 그런데 광고를 멈춘 뒤에도 그 숫자가 유지될까요?</p>
+<p>이 글은 토스가 공개한 강의 PO SESSION 가운데 리텐션을 다룬 세 편을 바탕으로 썼습니다. 강의에서 소개한 개념을 요약하고, 이해를 돕기 위해 숫자 계산과 SQL 예시를 더했습니다. <b>글에 나오는 MAU 계산과 사용자 데이터는 모두 설명용으로 만든 가상 숫자입니다.</b></p>
+<h2>MAU의 도착점은 정해져 있습니다</h2>
+<p>강의에서는 MAU를 호수의 물 높이에 비유합니다. 들어오는 물과 빠져나가는 물의 양이 일정하면 수면은 어느 높이에서 멈춥니다. Carrying Capacity는 이렇게 MAU가 더 늘거나 줄지 않고 멈추는 수준입니다.</p>
+<div class="formula">Carrying Capacity = 매달 새로 들어오는 사용자 수 ÷ 매달 이탈하는 비율</div>
+<p>광고 없이 매달 7,500명이 들어오고 1%가 떠난다면 도착점은 7,500 ÷ 0.01, 즉 75만 명입니다. 지금 MAU가 70만 명이어도 100만 명이어도 두 값이 그대로라면 결국 75만 명에 가까워집니다.</p>
+<p>그래서 광고로 MAU를 100만 명까지 올려도 제품이 그대로면 숫자는 다시 내려옵니다. 도착점을 바꾸려면 광고 없이 들어오는 사용자를 늘리거나 이탈률을 낮춰야 합니다.</p>
+<h2>도착점이 같아도 걸리는 시간은 다릅니다</h2>
+<p>공식은 도착점만 알려 주고 거기까지 걸리는 시간은 알려 주지 않습니다. 그래서 도착점이 75만 명으로 같은 서비스 세 개를 놓고, MAU 10만 명에서 출발해 24개월을 계산했습니다. 이탈률이 높은 서비스는 그만큼 새 사용자도 많이 들어온다고 가정했습니다.</p><figure class="chart"><figcaption><h4>이탈률별 MAU 변화 (도착점은 모두 75만 명)</h4><p>가로: 경과한 개월 수, 세로: MAU (가상 숫자)</p></figcaption><ul class="key"><li class="s-hi">월 이탈률 10%</li><li class="s-real">월 이탈률 5%</li><li class="s-base">월 이탈률 1%</li></ul><div class="xy is-line"><div class="area" role="img" aria-label="24개월 뒤 MAU는 이탈률 10% 서비스 698,152명, 5% 서비스 560,207명, 1% 서비스 239,309명"><span class="gy" style="bottom:0.00%"><em>0</em></span><span class="gy" style="bottom:25.00%"><em>20만</em></span><span class="gy" style="bottom:50.00%"><em>40만</em></span><span class="gy" style="bottom:75.00%"><em>60만</em></span><span class="gy" style="bottom:100.00%"><em>80만</em></span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="s-hi" d="M2.00 87.50L6.00 79.38L10.00 72.06L14.00 65.48L18.00 59.56L22.00 54.23L26.00 49.43L30.00 45.11L34.00 41.23L38.00 37.73L42.00 34.58L46.00 31.75L50.00 29.20L54.00 26.90L58.00 24.84L62.00 22.98L66.00 21.31L70.00 19.80L74.00 18.45L78.00 17.23L82.00 16.13L86.00 15.14L90.00 14.25L94.00 13.45L98.00 12.73" vector-effect="non-scaling-stroke"/><path class="s-real" d="M2.00 87.50L6.00 83.44L10.00 79.58L14.00 75.91L18.00 72.43L22.00 69.12L26.00 65.98L30.00 62.99L34.00 60.15L38.00 57.46L42.00 54.90L46.00 52.47L50.00 50.15L54.00 47.96L58.00 45.87L62.00 43.89L66.00 42.01L70.00 40.22L74.00 38.52L78.00 36.91L82.00 35.38L86.00 33.92L90.00 32.54L94.00 31.22L98.00 29.97" vector-effect="non-scaling-stroke"/><path class="s-base" d="M2.00 87.50L6.00 86.69L10.00 85.88L14.00 85.09L18.00 84.30L22.00 83.52L26.00 82.75L30.00 81.98L34.00 81.22L38.00 80.47L42.00 79.73L46.00 79.00L50.00 78.27L54.00 77.55L58.00 76.84L62.00 76.13L66.00 75.43L70.00 74.74L74.00 74.05L78.00 73.38L82.00 72.70L86.00 72.04L90.00 71.38L94.00 70.73L98.00 70.09" vector-effect="non-scaling-stroke"/></svg><div class="hit" style="left:0.00%;width:4.00%"><p><b>0개월</b><span>월 이탈률 10% 100,000명</span><span>월 이탈률 5% 100,000명</span><span>월 이탈률 1% 100,000명</span></p></div><div class="hit" style="left:4.00%;width:4.00%"><p><b>1개월</b><span>월 이탈률 10% 165,000명</span><span>월 이탈률 5% 132,500명</span><span>월 이탈률 1% 106,500명</span></p></div><div class="hit" style="left:8.00%;width:4.00%"><p><b>2개월</b><span>월 이탈률 10% 223,500명</span><span>월 이탈률 5% 163,375명</span><span>월 이탈률 1% 112,935명</span></p></div><div class="hit" style="left:12.00%;width:4.00%"><p><b>3개월</b><span>월 이탈률 10% 276,150명</span><span>월 이탈률 5% 192,706명</span><span>월 이탈률 1% 119,306명</span></p></div><div class="hit" style="left:16.00%;width:4.00%"><p><b>4개월</b><span>월 이탈률 10% 323,535명</span><span>월 이탈률 5% 220,571명</span><span>월 이탈률 1% 125,613명</span></p></div><div class="hit" style="left:20.00%;width:4.00%"><p><b>5개월</b><span>월 이탈률 10% 366,182명</span><span>월 이탈률 5% 247,042명</span><span>월 이탈률 1% 131,856명</span></p></div><div class="hit" style="left:24.00%;width:4.00%"><p><b>6개월</b><span>월 이탈률 10% 404,563명</span><span>월 이탈률 5% 272,190명</span><span>월 이탈률 1% 138,038명</span></p></div><div class="hit" style="left:28.00%;width:4.00%"><p><b>7개월</b><span>월 이탈률 10% 439,107명</span><span>월 이탈률 5% 296,081명</span><span>월 이탈률 1% 144,158명</span></p></div><div class="hit" style="left:32.00%;width:4.00%"><p><b>8개월</b><span>월 이탈률 10% 470,196명</span><span>월 이탈률 5% 318,777명</span><span>월 이탈률 1% 150,216명</span></p></div><div class="hit" style="left:36.00%;width:4.00%"><p><b>9개월</b><span>월 이탈률 10% 498,177명</span><span>월 이탈률 5% 340,338명</span><span>월 이탈률 1% 156,214명</span></p></div><div class="hit" style="left:40.00%;width:4.00%"><p><b>10개월</b><span>월 이탈률 10% 523,359명</span><span>월 이탈률 5% 360,821명</span><span>월 이탈률 1% 162,152명</span></p></div><div class="hit" style="left:44.00%;width:4.00%"><p><b>11개월</b><span>월 이탈률 10% 546,023명</span><span>월 이탈률 5% 380,280명</span><span>월 이탈률 1% 168,030명</span></p></div><div class="hit" style="left:48.00%;width:4.00%"><p><b>12개월</b><span>월 이탈률 10% 566,421명</span><span>월 이탈률 5% 398,766명</span><span>월 이탈률 1% 173,850명</span></p></div><div class="hit" style="left:52.00%;width:4.00%"><p><b>13개월</b><span>월 이탈률 10% 584,779명</span><span>월 이탈률 5% 416,328명</span><span>월 이탈률 1% 179,611명</span></p></div><div class="hit" style="left:56.00%;width:4.00%"><p><b>14개월</b><span>월 이탈률 10% 601,301명</span><span>월 이탈률 5% 433,011명</span><span>월 이탈률 1% 185,315명</span></p></div><div class="hit" style="left:60.00%;width:4.00%"><p><b>15개월</b><span>월 이탈률 10% 616,171명</span><span>월 이탈률 5% 448,861명</span><span>월 이탈률 1% 190,962명</span></p></div><div class="hit is-r" style="left:64.00%;width:4.00%"><p><b>16개월</b><span>월 이탈률 10% 629,554명</span><span>월 이탈률 5% 463,918명</span><span>월 이탈률 1% 196,552명</span></p></div><div class="hit is-r" style="left:68.00%;width:4.00%"><p><b>17개월</b><span>월 이탈률 10% 641,598명</span><span>월 이탈률 5% 478,222명</span><span>월 이탈률 1% 202,087명</span></p></div><div class="hit is-r" style="left:72.00%;width:4.00%"><p><b>18개월</b><span>월 이탈률 10% 652,438명</span><span>월 이탈률 5% 491,811명</span><span>월 이탈률 1% 207,566명</span></p></div><div class="hit is-r" style="left:76.00%;width:4.00%"><p><b>19개월</b><span>월 이탈률 10% 662,195명</span><span>월 이탈률 5% 504,720명</span><span>월 이탈률 1% 212,990명</span></p></div><div class="hit is-r" style="left:80.00%;width:4.00%"><p><b>20개월</b><span>월 이탈률 10% 670,975명</span><span>월 이탈률 5% 516,984명</span><span>월 이탈률 1% 218,360명</span></p></div><div class="hit is-r" style="left:84.00%;width:4.00%"><p><b>21개월</b><span>월 이탈률 10% 678,878명</span><span>월 이탈률 5% 528,635명</span><span>월 이탈률 1% 223,677명</span></p></div><div class="hit is-r" style="left:88.00%;width:4.00%"><p><b>22개월</b><span>월 이탈률 10% 685,990명</span><span>월 이탈률 5% 539,703명</span><span>월 이탈률 1% 228,940명</span></p></div><div class="hit is-r" style="left:92.00%;width:4.00%"><p><b>23개월</b><span>월 이탈률 10% 692,391명</span><span>월 이탈률 5% 550,218명</span><span>월 이탈률 1% 234,151명</span></p></div><div class="hit is-r" style="left:96.00%;width:4.00%"><p><b>24개월</b><span>월 이탈률 10% 698,152명</span><span>월 이탈률 5% 560,207명</span><span>월 이탈률 1% 239,309명</span></p></div><span class="gx" style="left:2.00%">0개월</span><span class="gx" style="left:26.00%">6개월</span><span class="gx" style="left:50.00%">12개월</span><span class="gx" style="left:74.00%">18개월</span><span class="gx" style="left:98.00%">24개월</span></div></div><p class="read">24개월 뒤 MAU는 이탈률이 10%면 약 70만 명, 5%면 약 56만 명, 1%면 약 24만 명입니다.</p></figure><p>이탈률이 1%인 서비스는 도착점까지 남은 거리가 절반으로 줄어드는 데 약 69개월이 걸립니다. 10%인 서비스는 7개월이 채 걸리지 않습니다. 광고로 올린 MAU가 내려올 때도 속도는 같습니다. 이탈률이 낮으면 천천히 내려오므로, 광고를 끈 뒤 몇 달 동안 숫자가 버틴다고 해서 제품이 좋아졌다고 판단하면 안 됩니다.</p>
+<p>MAU 하나만 보고하기보다 새로 들어온 사용자 수와 이탈률을 함께 보여 줘야 하는 이유입니다. 광고로 들어온 사용자를 따로 표시하면 도착점도 더 정확하게 계산할 수 있습니다.</p>
+<h2>남은 사용자와 떠난 사용자에게 다른 질문을 합니다</h2>
+<p>이탈률을 낮추려면 먼저 가입 시기별로 리텐션 곡선을 그립니다. 시간이 지나 곡선이 평평해지면 계속 쓰는 사용자가 있다는 뜻입니다. 강의에서는 이때 두 집단을 나눠서 보라고 합니다.</p>
+<ul>
+<li><b>떠난 사용자는 인터뷰합니다.</b> 왜 안 쓰는지보다 같은 목적을 이루려고 무엇을 쓰는지 묻습니다. 앞으로 어떤 기능이 필요한지 찾는 데 도움이 됩니다.</li>
+<li><b>남은 사용자는 데이터로 분석합니다.</b> 누가 남았고 초기에 어떤 행동을 했는지 확인합니다. 당장 리텐션을 높일 단서는 여기에서 나옵니다.</li>
+</ul>
+<h2>Aha Moment는 한 문장이어야 합니다</h2>
+<p>Aha Moment는 사용자가 제품의 핵심 가치를 경험하는 순간입니다. 분석에서는 "가입 후 며칠 안에 어떤 행동을 몇 번 했다"처럼 셀 수 있는 문장으로 적습니다. 강의에서 소개한 토스 간편송금의 기준은 4일 안에 두 번 이상 송금하는 것이었습니다.</p>
+<p>기준이 한 문장이면 처음 합류한 사람도 무엇을 목표로 일해야 하는지 바로 이해할 수 있습니다.</p>
+<h2>횟수는 두 가지 비율로 정합니다</h2>
+<p>후보 행동을 골랐다면 몇 번을 기준으로 삼을지 정해야 합니다. 먼저 행동 여부와 잔존 여부로 사용자를 네 집단으로 나눕니다.</p>
+<table class="abcd"><thead><tr><td></td><th scope="col">남음</th><th scope="col">떠남</th></tr></thead><tbody><tr><th scope="row">행동함</th><td><b>A</b></td><td>C</td></tr><tr><th scope="row">행동 안 함</th><td>B</td><td>D</td></tr></tbody></table>
+<ul>
+<li><b>RPV = A ÷ (A + C)</b><br>행동한 사용자 가운데 남은 사용자의 비율입니다. 강의에서는 95% 이상을 기준으로 제시합니다.</li>
+<li><b>교차값 = A ÷ (A + B + C)</b><br>행동했거나 남은 사용자 가운데 둘 다 해당하는 비율입니다. 두 집단이 많이 겹칠수록 커집니다.</li>
+</ul>
+<p>RPV만 보면 횟수를 높일수록 좋아 보입니다. 하지만 기준이 너무 높으면 남은 사용자 대부분이 그 행동을 하지 않은 사람이 됩니다. 그래서 강의에서는 교차값이 가장 큰 횟수를 먼저 고르고, 그 횟수의 RPV가 95% 이상인지 확인합니다.</p>
+<h2>SQL로 확인해 봅니다</h2>
+<p>콘텐츠 저장 기능이 있는 서비스를 가정하고 사용자 5,000명의 데이터를 만들었습니다. 가입 4주 뒤에도 서비스를 쓰는 사람을 남은 사용자로 정했고, 1,828명이 여기에 해당합니다. 가입 후 7일 동안 저장한 횟수를 1회부터 6회까지 바꿔 가며 두 비율을 계산합니다.</p><div class="sql"><pre tabindex="0" aria-label="SQL 쿼리"><code>WITH cnt <b>AS</b> (              <i>-- 가입 후 7일 동안 저장한 횟수</i>
+  <b>SELECT</b> u.user_id, u.retained, <b>COUNT</b>(e.user_id) <b>AS</b> n
+  <b>FROM</b> users u
+  LEFT <b>JOIN</b> events e
+    <b>ON</b> e.user_id = u.user_id
+   AND e.action = 'save' AND e.day &lt; 7
+  <b>GROUP BY</b> u.user_id, u.retained
+),
+z <b>AS</b> (<b>SELECT</b> 1 <b>AS</b> z UNION ALL <b>SELECT</b> 2 UNION ALL <b>SELECT</b> 3
+      UNION ALL <b>SELECT</b> 4 UNION ALL <b>SELECT</b> 5 UNION ALL <b>SELECT</b> 6)
+<b>SELECT</b> z.z,
+  <b>SUM</b>(n &gt;= z AND retained = 1) <b>AS</b> a,
+  <b>SUM</b>(n &lt;  z AND retained = 1) <b>AS</b> b,
+  <b>SUM</b>(n &gt;= z AND retained = 0) <b>AS</b> c,
+  <b>ROUND</b>(100.0 * <b>SUM</b>(n &gt;= z AND retained = 1)
+        / <b>SUM</b>(n &gt;= z), 1) <b>AS</b> rpv,
+  <b>ROUND</b>(100.0 * <b>SUM</b>(n &gt;= z AND retained = 1)
+        / <b>SUM</b>(n &gt;= z OR retained = 1), 1) <b>AS</b> overlap
+<b>FROM</b> cnt CROSS <b>JOIN</b> z
+<b>GROUP BY</b> z.z
+<b>ORDER BY</b> z.z;</code></pre><table class="res-tbl"><thead><tr><th scope="col">저장 횟수</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">RPV</th><th scope="col">교차값</th></tr></thead><tbody><tr><th scope="row">1회 이상</th><td>1,802</td><td>26</td><td>1,183</td><td>60.4%</td><td>59.8%</td></tr><tr><th scope="row">2회 이상</th><td>1,733</td><td>95</td><td>513</td><td>77.2%</td><td>74.0%</td></tr><tr class=is-hi><th scope="row">3회 이상</th><td>1,616</td><td>212</td><td>164</td><td>90.8%</td><td>81.1%</td></tr><tr><th scope="row">4회 이상</th><td>1,456</td><td>372</td><td>41</td><td>97.3%</td><td>77.9%</td></tr><tr><th scope="row">5회 이상</th><td>1,228</td><td>600</td><td>8</td><td>99.4%</td><td>66.9%</td></tr><tr><th scope="row">6회 이상</th><td>944</td><td>884</td><td>3</td><td>99.7%</td><td>51.6%</td></tr></tbody></table></div><p>교차값은 3회에서 81.1%로 가장 큽니다. 하지만 이때 RPV는 90.8%로 95%에 미치지 못합니다. 4회로 올리면 RPV는 97.3%가 되지만 교차값이 77.9%로 줄고, 남은 사용자 372명이 기준에서 빠집니다.</p>
+<p>강의의 기준은 교차값이 가장 큰 횟수에서 RPV도 95%를 넘는 것입니다. 저장은 이 기준을 채우지 못했으므로 다른 행동을 골라 처음부터 다시 확인해야 합니다. </p>
+<h2>함께 움직인다고 원인은 아닙니다</h2>
+<p>두 비율이 모두 높아도 남은 이유가 그 행동 때문이라고 단정할 수는 없습니다. 원래 서비스를 좋아하는 사람이 저장도 많이 하고 오래 남았을 수 있습니다. 이 경우 저장을 억지로 늘려도 리텐션은 그대로입니다.</p>
+<p>확인하려면 실험이 필요합니다. 신규 사용자를 무작위로 두 집단으로 나눠 한쪽에만 저장을 안내하고, 저장 횟수와 함께 리텐션도 올라가는지 비교합니다. 리텐션까지 올라가야 그 행동을 제품 목표로 삼을 근거가 생깁니다.</p>
+<h2>마치며</h2>
+<p>MAU를 볼 때 확인할 내용을 세 가지로 정리했습니다.</p>
+<ul>
+<li>광고를 뺀 유입과 이탈률로 MAU의 도착점을 계산합니다.</li>
+<li>남은 사용자의 초기 행동에서 Aha Moment 후보를 찾고, RPV와 교차값을 함께 봅니다.</li>
+<li>후보를 찾은 뒤에는 실험으로 리텐션이 실제로 오르는지 확인합니다.</li>
+</ul>
+<h3>참고 자료</h3>
+<ul class="refs">
+<li><a href="https://www.youtube.com/watch?v=tcrr2QiXt9M" target="_blank" rel="noopener">토스 리더가 말하는 PO가 꼭 알아야할 개념, PO SESSION</a></li>
+<li><a href="https://www.youtube.com/watch?v=0KgOCKJ1PG4" target="_blank" rel="noopener">토스 리더가 말하는 유저를 떠나지 않게 만드는 단 하나의 개념, PO SESSION</a></li>
+<li><a href="https://www.youtube.com/watch?v=D9x7Tln2DI4" target="_blank" rel="noopener">토스 리더가 말하는 유저를 끌어당기는 서비스 개선, PO SESSION</a></li>
+<li><a href="https://uxcam.com/blog/why-most-teams-have-the-wrong-aha-moment/" target="_blank" rel="noopener">Why most teams have the wrong aha moment, UXCam</a></li>
+</ul><nav class="next" aria-label="블로그"><a href="blog.html">블로그 목록</a></nav></article>
+</main>
+<footer class="wrap foot"><span>© 2026 한서연</span><span>마지막 업데이트 2026.12</span></footer>
+<script src="js/site.js"></script>
+</body>
+</html>

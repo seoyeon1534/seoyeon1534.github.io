@@ -38,3 +38,18 @@
   /* 연결할 PDF가 없는 발표 자료는 누른 쪽을 크게 연다 */
   document.querySelectorAll('.view a[data-self]').forEach(a => a.addEventListener('click', ev => { if (ev.target.src) a.href = ev.target.src; }));
 })();
+/* 블로그 목록: 분류를 고르면 그 글만, 10개씩 보여 준다 */
+(() => {
+  const list = document.querySelector('.posts'); if (!list) return;
+  const items = [...list.children], tabs = [...document.querySelectorAll('.blog aside button')], more = document.querySelector('.more');
+  let tag = '', max = 10;
+  const draw = () => {
+    const hit = items.filter(x => !tag || x.dataset.tag === tag);
+    items.forEach(x => { x.hidden = !hit.slice(0, max).includes(x); });
+    more.hidden = hit.length <= max;
+    tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.tag === tag));
+  };
+  tabs.forEach(b => b.addEventListener('click', () => { tag = b.dataset.tag; max = 10; draw(); }));
+  more.addEventListener('click', () => { const next = items.filter(x => !tag || x.dataset.tag === tag)[max]; max += 10; draw(); next.querySelector('a').focus(); });
+  draw();
+})();
