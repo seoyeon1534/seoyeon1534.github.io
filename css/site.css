@@ -138,11 +138,6 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
 .facts div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
 .facts dt { font-size: var(--fs-sub); color: var(--sub); line-height: 1.8; }
 .sum .btns { margin-top: 24px; }
-.used-skills { grid-column: 1 / -1; padding-top: 28px; border-top: 1px solid var(--line); }
-.used-skills h2 { font-size: 18px; }
-.used-skills dl { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 24px 32px; margin-top: 14px; }
-.used-skills dt { font-weight: 700; color: var(--title); }
-.used-skills dd { margin-top: 4px; font-size: 15px; line-height: 1.65; }
 
 /* 상세: 구역 */
 
@@ -271,7 +266,6 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exp { grid-template-columns: 1fr; }
   .skills li { grid-template-columns: 160px minmax(0, 1fr); } .skills h3 ~ p:last-child { grid-column: 2; }
-  .used-skills dl { grid-template-columns: 1fr 1fr; }
   .part { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 44px; }
   .sql { grid-template-columns: minmax(0, 1fr); }
   /* 흐름도: 위에서 아래로 */
@@ -295,7 +289,6 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
   .block > h2 { margin-bottom: 20px; }
   .nums { grid-template-columns: 1fr; gap: 8px; }
   .skills li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .skills h3 ~ p:last-child { grid-column: 1; }
-  .used-skills dl { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .nums li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding: 12px 16px; }
   .nums span { margin: 0; }
   .exp dl div { grid-template-columns: 1fr; gap: 0; }
