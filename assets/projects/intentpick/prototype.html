@@ -860,7 +860,7 @@ function openDetail(id,crumb){
  
  const acc=[];const none=m=>`<ul class="qlist ex"><li>${m}</li></ul>`;
  const steps=s.steps;
- acc.push(['이 연결의 근거',`<ul class="qlist">${s.chk?'<li><b>앱 화면으로 확인한 메뉴예요</b><br><small style="color:#6B7684">신한 슈퍼SOL 화면을 직접 찍어 기능을 확인했어요</small></li>':''}<li><b>상담 근거 ${esc(s.grade||'없음')}</b><br><small style="color:#6B7684">비슷한 상담 ${s.nkw?'약 ':''}${s.n}건 · 상담사가 이 일의 메뉴를 안내한 상담 ${s.gn}건</small></li>${(s.web||[]).map(w=>`<li><b>${esc(w)}</b><br><small style="color:#6B7684">신한 웹에서 같은 기능을 하는 메뉴</small></li>`).join('')}${(s.web||[]).length?'':`<li><b>신한 웹에는 이 일을 하는 메뉴가 없어요</b><br><small style="color:#6B7684">${esc(s.webmemo||'')}</small></li>`}</ul>`,true]);
+ acc.push(['이 연결의 근거',`<ul class="qlist">${s.chk?'<li><b>앱 화면으로 확인한 메뉴예요</b><br><small style="color:#6B7684">신한 슈퍼SOL 화면을 직접 찍어 기능을 확인했어요</small></li>':''}<li><b>상담 근거 ${esc(s.grade||'없음')}</b><br><small style="color:#6B7684">비슷한 상담 ${s.nkw?'약 ':''}${s.n}건 · 그중 상담사가 연결한 메뉴와 같은 이름을 말한 상담 ${s.gn}건</small></li>${(s.web||[]).map(w=>`<li><b>${esc(w)}</b><br><small style="color:#6B7684">신한 웹에서 같은 기능을 하는 메뉴</small></li>`).join('')}${(s.web||[]).length?'':`<li><b>신한 웹에는 이 일을 하는 메뉴가 없어요</b><br><small style="color:#6B7684">${esc(s.webmemo||'')}</small></li>`}</ul>`,true]);
  acc.push(['필요한 서류',s.docs.length?`<div class="docs">${s.docs.map(([n,d])=>`<h4>${esc(n)}</h4><ul class="qlist">${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>`:none('상담으로 필요한 서류를 먼저 확인해 주세요')]);
  acc.push(['처리 순서',steps.length?`<ol class="steps">${steps.map((x,i)=>`<li><i>${i+1}</i><span>${esc(x)}</span></li>`).join('')}</ol>`:none('상담사가 처리 순서를 안내해 드려요'),steps.length>0]);
  acc.push(['이어서 많이 묻는 질문',s.faq.length?`<ul class="qlist">${s.faq.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:none('아직 정리된 질문이 없어요')]);
@@ -870,7 +870,7 @@ function openDetail(id,crumb){
   <div class="key rise" style="--d:2;border-color:${k.border}"><div class="top"><span class="ic" style="background:${ACT[s.a][1]}">${k.ic}</span><div>${badge(s.a)}<h2>${k.h}</h2></div></div><p>${p}</p><small>비슷한 상담 ${s.nkw?'약 ':''}${s.n}건을 바탕으로 정리했어요</small></div>
   <div class="acts rise" style="--d:3"><button class="primary" ${s.menu?`data-menu="${esc(s.menu)}"`:'data-toast="앱에서 바로 가는 메뉴가 없어요. 상담으로 연결해 드려요"'}>${k.primary}</button>${k.ghost.map(g=>`<button class="ghost" data-toast="시안이라 실제로 연결하지는 않아요">${g}</button>`).join('')}</div>
   ${acc.length?`<div class="dsec rise" style="--d:4">자세히 알아보기</div><div class="accs">${acc.map(([t,body,open],i)=>`<div class="acc rise${open?' open':''}" style="--d:${5+i}"><button aria-expanded="${!!open}">${t}${DOWN}</button><div class="body"><div class="inner">${body}</div></div></div>`).join('')}</div>`:''}
-  <div class="evid rise" style="--d:9">근거: 비슷한 상담 ${s.n}건${s.nkw?'(낱말로 센 대략값)':''} · 상담사가 이 메뉴를 안내한 상담 ${s.gn}건</div>`);
+  <div class="evid rise" style="--d:9">근거: 비슷한 상담 ${s.n}건${s.nkw?'(낱말로 센 대략값)':''} · 그중 상담사가 연결한 메뉴와 같은 이름을 말한 상담 ${s.gn}건</div>`);
  push(v);v.querySelectorAll('.acc.open .body').forEach(b=>b.style.height='auto');
 }
 function toggleAcc(a){const b=a.querySelector('.body');const open=a.classList.toggle('open');a.querySelector('button').setAttribute('aria-expanded',open);
