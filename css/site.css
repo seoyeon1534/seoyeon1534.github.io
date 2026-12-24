@@ -39,16 +39,22 @@ a:focus-visible { border-radius: 4px; }
 .btn.is-main { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(31,93,204,.25); }
 
 /* 홈 첫 화면 */
-.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 64px; align-items: center; padding-block: 140px 56px; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr); gap: 48px; align-items: center; padding-block: 112px 48px; }
 .who-am { font-size: 18px; }
 .who-am b { color: var(--title); margin-right: 10px; }
 .hero { padding-bottom: 16px; }
-.facts-line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
-.facts-line dt { font-size: var(--fs-sub); color: var(--sub); }
-.facts-line dd { color: var(--title); font-weight: 500; }
-.hero h1 { font-size: clamp(40px, 3.9vw, 56px); font-weight: 800; line-height: 1.32; letter-spacing: -.035em; margin-top: 16px; }
-.hero-in > * { animation: rise 1.2s cubic-bezier(.16,1,.3,1) both; }
-.hero-in > figure { animation-delay: .18s; }
+.hero h1 { font-size: clamp(36px, 3.4vw, 50px); font-weight: 800; line-height: 1.32; letter-spacing: -.035em; margin-top: 16px; }
+.hero-in > *, .hero-mid > * { animation: rise 1.2s cubic-bezier(.16,1,.3,1) both; }
+.hero-in > figure, .hero-mid > figure { animation-delay: .18s; }
+.hero-in h1 { font-size: clamp(34px, 3.3vw, 48px); }
+@media (min-width: 961px) { .hero-in .btns { gap: 8px; } .hero-in .btn { padding: 0 16px; } }
+/* 가운데 제목 배치: 창 높이에 맞춰 대시보드 크기를 바꾸고, 그래프 두 개까지만 보여 준다 */
+.hero-mid { text-align: center; padding-block: 104px 40px; }
+.hero-mid h1 { line-height: 1.26; margin: 0; }
+.hero .hero-mid .lead { margin-top: 12px; }
+.hero-mid .btns { justify-content: center; margin-top: 20px; }
+.hero-mid figure { width: clamp(720px, calc((100vh - 372px) * 2.2), 1160px); max-width: 100%; margin: 28px auto 0; }
+.hero .hero-mid figure img { display: block; aspect-ratio: 1600 / 727; height: auto; object-fit: cover; object-position: top; border-radius: 20px; }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 .lead { margin-top: 18px; }
 .hero .lead { font-size: 18px; }
@@ -262,8 +268,6 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
 @media (max-width: 960px) {
   .hero-in, .sum { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hero-in { padding-block: 112px 40px; }
-  .facts-line { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .facts-line div { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; }
   .sum { padding: 32px; margin-top: 92px; }
   .sum figure { padding-top: 0; }
   .tip .pc { display: none; }
@@ -279,6 +283,7 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 40px); }
+  .hero-mid { text-align: left; padding-top: 112px; } .hero .hero-mid h1 { font-size: min(34px, 8.8vw); margin: 0; } .hero-mid h1 br { display: none; } .hero-mid figure { width: 100%; } .hero .hero-mid figure img { border-radius: 14px; }
   .hero h1 { font-size: min(36px, 9.2vw); margin-top: 16px; }
   .hero .lead { font-size: 17px; } .hero .lead br { display: none; }
   .hero .btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
