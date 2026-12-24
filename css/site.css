@@ -109,11 +109,11 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
 .tbl thead th { font-size: var(--fs-sub); font-weight: 400; color: var(--sub); padding: 0 20px 10px 0; border-bottom: 1px solid var(--base); }
 .tbl tbody th, .tbl td { padding: 16px 20px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tbl tbody th { font-weight: 700; color: var(--title); width: 20%; }
-.is-skill td:nth-child(2) { width: 32%; }
-.is-skill thead { display: none; }
-.is-skill tbody { border-top: 1px solid var(--line); }
-.is-skill tbody th, .is-skill td { padding-block: 18px; vertical-align: middle; }
 .chip { display: inline-block; padding: 6px 14px; margin: 2px 6px 2px 0; border-radius: 999px; background: var(--soft); font-weight: 500; color: var(--title); }
+.skills { border-top: 1px solid var(--line); }
+.skills li { display: grid; grid-template-columns: 180px minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.skills h3 { font-size: var(--fs-body); line-height: 1.7; padding-top: 5px; }
+.skills h3 ~ p:last-child { line-height: 1.7; padding-top: 5px; }
 .is-4 tbody th { width: 22%; } .is-4 td { width: 26%; }
 
 /* 경험 */
@@ -138,6 +138,11 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
 .facts div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
 .facts dt { font-size: var(--fs-sub); color: var(--sub); line-height: 1.8; }
 .sum .btns { margin-top: 24px; }
+.used-skills { grid-column: 1 / -1; padding-top: 28px; border-top: 1px solid var(--line); }
+.used-skills h2 { font-size: 18px; }
+.used-skills dl { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 24px 32px; margin-top: 14px; }
+.used-skills dt { font-weight: 700; color: var(--title); }
+.used-skills dd { margin-top: 4px; font-size: 15px; line-height: 1.65; }
 
 /* 상세: 구역 */
 
@@ -265,6 +270,8 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
   .tip .pc { display: none; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exp { grid-template-columns: 1fr; }
+  .skills li { grid-template-columns: 160px minmax(0, 1fr); } .skills h3 ~ p:last-child { grid-column: 2; }
+  .used-skills dl { grid-template-columns: 1fr 1fr; }
   .part { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 44px; }
   .sql { grid-template-columns: minmax(0, 1fr); }
   /* 흐름도: 위에서 아래로 */
@@ -287,6 +294,8 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
   .block { padding-block: 48px; }
   .block > h2 { margin-bottom: 20px; }
   .nums { grid-template-columns: 1fr; gap: 8px; }
+  .skills li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .skills h3 ~ p:last-child { grid-column: 1; }
+  .used-skills dl { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .nums li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding: 12px 16px; }
   .nums span { margin: 0; }
   .exp dl div { grid-template-columns: 1fr; gap: 0; }
@@ -298,7 +307,6 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
   .tbl tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .tbl tbody th, .tbl td { padding: 0; border: 0; }
   .tbl td { margin-top: 8px; }
-  .is-skill td::before { display: none !important; }
   .tbl td::before { content: attr(data-k); display: block; font-size: var(--fs-sub); color: var(--sub); }
   /* 그래프: 이름을 막대 위로 */
   .chart { padding: 24px 18px; border-radius: 20px; }
@@ -338,23 +346,29 @@ figcaption { color: var(--sub); font-size: var(--fs-sub); }
 .abcd { width: 100%; margin-top: 24px; border-collapse: collapse; table-layout: fixed; text-align: center; }
 .abcd th { font-size: var(--fs-sub); font-weight: 500; padding: 10px; }
 .abcd tbody td { padding: 16px; border: 1px solid var(--line); } .abcd td b { color: var(--accent); }
+.post > ol { margin-top: 20px; list-style: decimal; padding-left: 24px; } .post > ol li { line-height: 1.75; } .post > ol li + li { margin-top: 10px; }
+.post > .shot { margin-top: 32px; } .post > .shot img { border-radius: 16px; } .post > .shot figcaption { margin-top: 10px; text-align: center; }
+.post > .res-tbl { margin-top: 24px; } .post > p a, .post > ul:not(.refs) a, .post > ol a { text-decoration: underline; text-underline-offset: 3px; }
 .refs a { text-decoration: underline; text-underline-offset: 3px; } .refs a:hover { color: var(--accent); } .post .refs { font-size: 15px; }
 .post .next { margin-top: 64px; font-size: var(--fs-body); }
-.blog { width: min(1024px, 100% - 40px); margin-inline: auto; padding: 130px 0 90px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 0 72px; align-items: start; }
+.blog { width: min(1024px, 100% - 40px); margin-inline: auto; padding: 130px 0 90px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 64px; align-items: start; }
 .blog h1 { grid-column: 1 / -1; font-size: var(--fs-title); margin-bottom: 28px; }
-.blog aside { order: 2; padding: 24px; border-radius: 24px; background: var(--soft); }
+.blog aside { padding: 24px; border-radius: 24px; background: var(--soft); }
 .blog aside h2 { font-size: var(--fs-body); margin-bottom: 8px; }
 .blog aside button { display: flex; justify-content: space-between; width: 100%; min-height: 44px; align-items: center; border: 0; background: none; padding: 0; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
 .blog aside button span { color: var(--sub); font-size: var(--fs-sub); }
 .blog aside button:hover, .blog aside [aria-pressed="true"] { color: var(--accent); } .blog aside [aria-pressed="true"] { font-weight: 700; }
 .posts a { display: block; padding: 24px 0 36px; }
 .posts h2 { font-size: 20px; margin: 10px 0 6px; } .posts a:hover h2 { color: var(--accent); }
-.posts .tags span { display: inline-block; padding: 3px 10px; border-radius: 8px; background: #e9f0fc; color: var(--accent); font-size: var(--fs-sub); font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags b, .tags span { padding: 3px 10px; border-radius: 8px; font-size: var(--fs-sub); font-weight: 500; }
+.tags b { background: #e9f0fc; color: var(--accent); } .tags span { background: var(--soft); color: var(--sub); }
+.post .tags { margin-bottom: 16px; } .post .tags b { color: var(--accent); }
 .posts .date { margin-top: 8px; font-size: var(--fs-sub); color: var(--sub); }
 .posts [hidden] { display: none; }
 .more { border: 0; font: inherit; font-weight: 500; cursor: pointer; margin-top: 12px; } .more[hidden] { display: none; }
 .post h1, .post > h2, .posts h2 { text-wrap: balance; }
-@media (max-width: 860px) { .blog { grid-template-columns: minmax(0, 1fr); padding-top: 100px; } .blog aside { order: 0; padding: 0; background: none; margin-bottom: 16px; } .blog aside h2 { display: none; }
+@media (max-width: 860px) { .blog { grid-template-columns: minmax(0, 1fr); padding-top: 100px; } .blog aside { padding: 0; background: none; margin-bottom: 16px; } .blog aside h2 { display: none; }
   .blog aside ul { display: flex; flex-wrap: wrap; gap: 8px; } .blog aside button { gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--soft); } }
 @media (max-width: 640px) { .post { padding-top: 110px; } .post > h2 { font-size: 24px; margin-top: 52px; } .venn { grid-template-columns: minmax(0, 1fr); gap: 32px; } .post .res-tbl { font-size: 13px; } .post .res-tbl th, .post .res-tbl td { padding-left: 4px; } }
 @media (max-width: 380px) { .top nav a { padding-inline: 5px; } .top nav { margin-right: -5px; } }
